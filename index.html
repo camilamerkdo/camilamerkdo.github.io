@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Selias - Flor de TKM</title>
+  <style>
+    :root {
+      --bg: #5165a8;
+      --petal: #ffd54f;
+      --center-bg: #572922;
+      --center-color: #ffffff;
+      --size: min(90vmin, 400px);
+      /* tamaño más amigable para móviles */
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+      background: linear-gradient(180deg, var(--bg), #071024);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, Segoe UI, Roboto, Arial;
+    }
+
+    .flower {
+      position: relative;
+      width: var(--size);
+      height: var(--size);
+    }
+
+    .center {
+      position: absolute;
+      width: 40%;
+      height: 40%;
+      border-radius: 50%;
+      background: var(--center-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+      z-index: 2;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .center h1 {
+      margin: 0;
+      font-size: 8vw;
+      /* tamaño relativo a pantalla */
+      color: var(--center-color);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-align: center;
+    }
+
+    .petals {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      animation: spin 60s linear infinite;
+    }
+
+    @keyframes spin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .tkm {
+      position: absolute;
+      color: var(--petal);
+      font-weight: 700;
+      font-size: 2vw;
+      /* tamaño relativo a pantalla */
+      transform-origin: center center;
+      white-space: pre;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="flower">
+    <div class="center">
+      <h1>Selias</h1>
+    </div>
+    <div class="petals" id="petals"></div>
+  </div>
+  <script>
+    const petalsContainer = document.getElementById('petals');
+    const PETAL_COUNT = 16;
+    const PETAL_ROWS = 10;
+    const PETAL_BASE_WIDTH = 7;
+
+    for (let i = 0; i < PETAL_COUNT; i++) {
+      const angleDeg = (360 / PETAL_COUNT) * i;
+      const angleRad = angleDeg * Math.PI / 180;
+
+      for (let row = 0; row < PETAL_ROWS; row++) {
+        const rowLength = Math.max(PETAL_BASE_WIDTH - Math.floor(row * PETAL_BASE_WIDTH / PETAL_ROWS), 1);
+        for (let k = 0; k < rowLength; k++) {
+          const r = 0.15 + 0.04 * row;
+          const offset = (-(rowLength - 1) / 2 + k) * 0.03; // ligeramente más ancho para móviles
+          const x = 50 + Math.cos(angleRad) * r * 100 - Math.sin(angleRad) * offset * 100;
+          const y = 50 + Math.sin(angleRad) * r * 100 + Math.cos(angleRad) * offset * 100;
+          const span = document.createElement('span');
+          span.className = 'tkm';
+          span.textContent = 'tkm';
+          span.style.left = x + '%';
+          span.style.top = y + '%';
+          span.style.transform = `rotate(${angleDeg}deg)`;
+          petalsContainer.appendChild(span);
+        }
+      }
+    }
+  </script>
+</body>
+
+</html>
